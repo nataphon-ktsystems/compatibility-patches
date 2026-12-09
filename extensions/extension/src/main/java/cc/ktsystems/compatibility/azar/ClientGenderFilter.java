@@ -13,7 +13,11 @@ public final class ClientGenderFilter {
         long gap = lastCandidate == 0 ? -1 : now - lastCandidate;
         lastCandidate = now;
         // Never log identifiers or complete profiles.
-        Log.i("AzarClientFilter", "decision=" + decision + " candidate_gap_ms=" + gap);
+        Log.i("AzarClientFilter", "decision=" + decision + " reason=" + POLICY.reason() +
+                " gender_present=" + (gender != null && gender.length() > 0) +
+                " gender_hidden=" + Boolean.TRUE.equals(hidden) +
+                " match_id_present=" + (matchId != null && matchId.length() > 0) +
+                " candidate_gap_ms=" + gap);
         return decision;
     }
 }
