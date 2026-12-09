@@ -9,7 +9,7 @@ public final class ClientGenderFilter {
 
     public static synchronized int decide(String gender, Boolean hidden, String matchId) {
         long now = SystemClock.elapsedRealtime();
-        int decision = POLICY.decide(gender, hidden, matchId, now);
+        int decision = POLICY.decide(gender, hidden, matchId);
         long gap = lastCandidate == 0 ? -1 : now - lastCandidate;
         lastCandidate = now;
         // Never log identifiers or complete profiles.

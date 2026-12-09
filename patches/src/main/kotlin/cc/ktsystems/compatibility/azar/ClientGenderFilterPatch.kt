@@ -36,8 +36,8 @@ private object MatchInfoModelFingerprint : Fingerprint(
 val experimentalClientGenderFilterPatch = patch(
     name = "Experimental client-side female filter",
     description = "Reject male profiles before local video startup using the normal skip path. " +
-        "Stops on unknown/hidden metadata, after three skips, or after 60 seconds. " +
-        "Force-stop to reset the test. Does not unlock server-side premium matching.",
+        "No artificial skip count or time limit. Stops on unknown/hidden metadata. " +
+        "Force-stop to reset a metadata stop. Does not unlock server-side premium matching.",
     default = false
 ) {
     compatibleWith(Compatibility(

@@ -6,20 +6,21 @@ public final class ClientGenderPolicyTest {
     }
     public static void main(String[] args) {
         ClientGenderPolicy p = new ClientGenderPolicy();
-        check(p.decide("f", false, "a", 0) == p.ACCEPT);
-        check(p.decide("m", false, "b", 1) == p.SKIP);
-        check(p.decide("m", false, "b", 2) == p.DUPLICATE);
-        check(p.decide("m", false, "c", 3) == p.SKIP);
-        check(p.decide("m", false, "d", 4) == p.SKIP);
-        check(p.decide("m", false, "e", 5) == p.STOP);
-        check(p.decide("f", false, "f", 6) == p.STOP);
-        check(new ClientGenderPolicy().decide("f", true, "a", 0) == p.STOP);
-        check(new ClientGenderPolicy().decide(null, false, "a", 0) == p.STOP);
-        check(new ClientGenderPolicy().decide("other", false, "a", 0) == p.STOP);
-        check(new ClientGenderPolicy().decide("f", false, null, 0) == p.STOP);
-        ClientGenderPolicy timed = new ClientGenderPolicy();
-        check(timed.decide("m", false, "a", 0) == p.SKIP);
-        check(timed.decide("m", false, "b", 60001) == p.STOP);
-        System.out.println("PASS: female selection, conservative unknown/hidden handling, duplicate suppression, three-skip and time bounds");
+        check(p.decide("f", false, "a") == p.ACCEPT);
+        check(p.decide("m", false, "b") == p.SKIP);
+        check(p.decide("m", false, "b") == p.DUPLICATE);
+        // Pure in-memory test, not network requests: no hidden count cap remains.
+        for (int i = 0; i < 1000; i++) {
+            check(p.decide("m", false, "male-" + i) == p.SKIP);
+        }
+        check(p.decide("f", false, "female") == p.ACCEPT);
+        check(new ClientGenderPolicy().decide("f", true, "a") == p.STOP);
+        check(new ClientGenderPolicy().decide(null, false, "a") == p.STOP);
+        check(new ClientGenderPolicy().decide("other", false, "a") == p.STOP);
+        check(new ClientGenderPolicy().decide("f", false, null) == p.STOP);
+        ClientGenderPolicy stopped = new ClientGenderPolicy();
+        check(stopped.decide(null, false, "a") == p.STOP);
+        check(stopped.decide("f", false, "b") == p.STOP);
+        System.out.println("PASS: female acceptance, 1000 uncapped policy decisions, duplicates, and conservative metadata stops");
     }
 }
