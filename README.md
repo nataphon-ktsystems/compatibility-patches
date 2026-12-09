@@ -16,7 +16,7 @@ https://github.com/nataphon-ktsystems/compatibility-patches
 
 Use the matching Azar 7.16.0 arm64-v8a APK/XAPK and select **Fix built-in display mirroring detection**. Root mount installs must allow module mounts for Azar in KernelSU's per-app profile; root permission itself is unnecessary. Enabling module unmounting for the app makes it run the stock APK instead.
 
-Development releases require enabling pre-release updates for this source. The first stable release will be published after validating the dev bundle.
+[Stable releases](https://github.com/nataphon-ktsystems/compatibility-patches/releases/latest) are available now. Enable pre-release updates for this source only if you want development releases.
 
 ## Azar: built-in display compatibility
 
