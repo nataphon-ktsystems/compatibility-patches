@@ -31,7 +31,11 @@ Only the exact target above is supported. New versions must be checked again rat
 ## Patches
 
 <!-- PATCHES_START -->
-The release workflow will generate this list when a release is published.
+> **[v1.0.0-dev.1](https://github.com/nataphon-ktsystems/compatibility-patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Azar**](PATCHES.md#azar-comazarliveandroid) | 1 | `7.16.0` | [`com.azarlive.android`](https://play.google.com/store/apps/details?id=com.azarlive.android) |
 <!-- PATCHES_END -->
 
 ## Development
