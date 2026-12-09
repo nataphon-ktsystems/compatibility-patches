@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-09T18:00:37",
-  "description": "## 1.0.0-dev.1 (2026-12-09)\n\n### ✨ New Features\n\n* Publish validated Azar built-in display compatibility patch ([8f78ba9](https://github.com/nataphon-ktsystems/compatibility-patches/commit/8f78ba9f13c1785dc13dcfbc8b97031ccf1024fd))",
-  "download_url": "https://github.com/nataphon-ktsystems/compatibility-patches/releases/download/v1.0.0-dev.1/patches-1.0.0-dev.1.mpp",
+  "created_at": "2026-12-09T18:03:48",
+  "description": "## 1.0.0 (2026-12-09)\n\n### ✨ New Features\n\n* Publish validated Azar built-in display compatibility patch ([8f78ba9](https://github.com/nataphon-ktsystems/compatibility-patches/commit/8f78ba9f13c1785dc13dcfbc8b97031ccf1024fd))",
+  "download_url": "https://github.com/nataphon-ktsystems/compatibility-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.1"
+  "version": "1.0.0"
 }
