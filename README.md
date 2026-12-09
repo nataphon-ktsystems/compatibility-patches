@@ -4,7 +4,19 @@ Targeted Android app compatibility fixes, distributed as a third-party bundle fo
 
 ## Current status
 
-Experimental. The Azar patch passes unique-fingerprint validation against Azar 7.16.0 (arm64-v8a, version code 3050, minimum SDK 32). A patched APK was mounted on the test phone, its visibility verified inside the Azar process, and the user confirmed the previously failing flow now works. Reboot persistence is configured but has not yet been tested. No release or community-directory listing is available yet.
+Experimental. The Azar patch passes unique-fingerprint validation against Azar 7.16.0 (arm64-v8a, version code 3050, minimum SDK 32). A patched APK was mounted on the test phone, its visibility verified inside the Azar process, and the user confirmed the previously failing flow now works. Reboot persistence is configured but has not yet been tested. The Android-ready bundle passes the official build and APK validation. Community-directory listing is pending.
+
+## Install
+
+Add this source in Morphe Manager:
+
+https://github.com/nataphon-ktsystems/compatibility-patches
+
+[Add to Morphe Manager](https://morphe.software/add-source?github=nataphon-ktsystems/compatibility-patches)
+
+Use the matching Azar 7.16.0 arm64-v8a APK/XAPK and select **Fix built-in display mirroring detection**. Root mount installs must allow module mounts for Azar in KernelSU's per-app profile; root permission itself is unnecessary. Enabling module unmounting for the app makes it run the stock APK instead.
+
+Development releases require enabling pre-release updates for this source. The first stable release will be published after validating the dev bundle.
 
 ## Azar: built-in display compatibility
 
