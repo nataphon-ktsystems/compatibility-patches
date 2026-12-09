@@ -132,3 +132,6 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# Local extension validation artifacts; official Gradle bundles extensions itself.
+patches/src/main/resources/extensions/*.mpe

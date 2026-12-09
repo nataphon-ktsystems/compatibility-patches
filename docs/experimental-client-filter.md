@@ -1,0 +1,30 @@
+# Experimental local female filter
+
+This is a bounded experiment for Azar 7.16.0 arm64-v8a (3050), not a server-side premium unlock. It is not part of stable v1.0.0 and is disabled by default in the patch bundle.
+
+The profile-received hook runs after the current MatchInfo is stored and before the ordinary-match path starts local WebRTC. It handles only the ordinary MatchResponse wrapper; direct calls and Azar Pick are outside the experiment. Female metadata continues through the original code. Male metadata uses the existing STOP_BY_SKIP transition. Missing or hidden gender stops through STOP_BY_BUTTON. It does not infer gender from images or override a hidden-gender flag.
+
+The helper permits at most three automatic skips and a 60-second decision window per app process. A stop decision stays latched until the process restarts. Duplicate nonmatching profile messages are consumed without another skip. No request parallelism, premium entitlement edits, request-price edits, safety-check removal, or automatic matching start is included.
+
+Use All/Both as the normal server-side selection during the user-driven test. Do not select a paid server-side filter and assume this patch changes its charge. Only the user starts a live session.
+
+Validation so far:
+
+- Pure Java policy tests cover female acceptance, hidden/unknown rejection, duplicate suppression, skip budget, time bounds, and latched stops.
+- Morphe --validate passes on the exact target, alongside the existing display fix.
+- Exported bytecode contains the ordinary-match guard and existing stop/skip enum transitions before local WebRTC startup.
+- Signed APK passes apksigner verification.
+- Temporary on-device mount is verified by the APK hash inside Azar's own process.
+- Live filtering, absence of an unwanted video connection, replacement latency, and server throttling are unverified until the user completes a controlled session.
+
+The temporary test mount leaves the display-only boot module untouched. Reboot restores the display-only patch. A runtime restore script also lifts only the experimental mount layer. No app data is cleared.
+
+Run policy tests locally:
+
+```sh
+mkdir -p patches/build/policy-tests
+javac --release 17 -d patches/build/policy-tests \
+  extensions/extension/src/main/java/cc/ktsystems/compatibility/azar/ClientGenderPolicy.java \
+  tools/tests/ClientGenderPolicyTest.java
+java -cp patches/build/policy-tests ClientGenderPolicyTest
+```
