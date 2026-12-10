@@ -6,6 +6,7 @@ import android.util.Log;
 public final class ClientGenderFilter {
     private static final ClientGenderPolicy POLICY = new ClientGenderPolicy();
     private static long lastCandidate;
+    private static final ClientDebugFeedback FEEDBACK = new ClientDebugFeedback();
 
     public static synchronized int decide(String gender, Boolean hidden, String matchId) {
         long now = SystemClock.elapsedRealtime();
@@ -18,6 +19,9 @@ public final class ClientGenderFilter {
                 " gender_hidden=" + Boolean.TRUE.equals(hidden) +
                 " match_id_present=" + (matchId != null && matchId.length() > 0) +
                 " candidate_gap_ms=" + gap);
+        String message = FEEDBACK.message(ClientFilterSettings.mode(), decision, POLICY.reason(),
+                matchId, now, gap);
+        if (message != null) ClientFilterSettings.feedback(message, decision != ClientGenderPolicy.SKIP);
         return decision;
     }
 }

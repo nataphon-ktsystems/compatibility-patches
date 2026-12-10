@@ -28,3 +28,11 @@ javac --release 17 -d patches/build/policy-tests \
   tools/tests/ClientGenderPolicyTest.java
 java -cp patches/build/policy-tests ClientGenderPolicyTest
 ```
+
+## Runtime feedback settings
+
+Account settings includes a **Client filter settings** button. It opens an in-app full-screen panel with **Off** (default), **Summary**, and **Every candidate** feedback. Summary reports every five rejected candidates, acceptance, and metadata stops; Every candidate also reports each rejection and its candidate-to-candidate gap. A preview button tests toasts without starting matching. Modes apply immediately and are stored in the app's private `cc.ktsystems.compatibility.client_filter` preferences (`debug_feedback`, values 0–2).
+
+Preferences load and save through a background executor. The matching hook reads the cached mode. Feedback text contains no match/profile identifiers. The settings panel reuses the existing account-settings activity and requires neither a newly registered component nor overlay permission.
+
+Feedback unit tests cover summary cadence, off/verbose mode changes, duplicate suppression, search-count reset after acceptance, and human-readable stop messages. On-device UI selection, preview, and restart persistence must be verified before claiming this screen validated.

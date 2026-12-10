@@ -12,6 +12,14 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
+private object MainActivityCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/azarlive/android/presentation/main/MainActivity;",
+    name = "onCreate", parameters = listOf("Landroid/os/Bundle;"), returnType = "V"
+)
+private object AccountSettingsCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/azarlive/android/presentation/more/accountsettings/AccountSettingsActivity;",
+    name = "onCreate", parameters = listOf("Landroid/os/Bundle;"), returnType = "V"
+)
 private object ReceivedProfileFingerprint : Fingerprint(
     returnType = "V", strings = listOf("matching__receive_profile")
 )
@@ -48,6 +56,18 @@ val experimentalClientGenderFilterPatch = patch(
     ))
     extendWith("extensions/extension.mpe")
     execute {
+        // Manifest component names and Android lifecycle method names are stable, not R8 names.
+        MainActivityCreateFingerprint.method.addInstructions(0, """
+            invoke-static/range {p0 .. p0}, Lcc/ktsystems/compatibility/azar/ClientFilterSettings;->initialize(Landroid/content/Context;)V
+        """)
+        val settingsCreate = AccountSettingsCreateFingerprint.method
+        settingsCreate.implementation!!.instructions.mapIndexedNotNull { index, instruction ->
+            index.takeIf { instruction.opcode == Opcode.RETURN_VOID }
+        }.reversed().forEach { index ->
+            settingsCreate.addInstructions(index, """
+                invoke-static/range {p0 .. p0}, Lcc/ktsystems/compatibility/azar/ClientFilterSettings;->install(Landroid/app/Activity;)V
+            """)
+        }
         val entry = ReceivedProfileFingerprint.method
         val stateSetter = MatchStateSetterFingerprint.method
         val stateType = stateSetter.parameterTypes.single()
