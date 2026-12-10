@@ -1,1 +1,1 @@
-// Build configuration for Nataphon Compatibility Patches.
+// Build configuration for JB Patches.
