@@ -14,12 +14,12 @@ group = "cc.ktsystems.compatibility"
 
 patches {
     about {
-        name = "Nataphon Compatibility Patches"
+        name = "JB Patches"
         description = "Targeted Android app compatibility fixes"
-        source = "https://github.com/nataphon-ktsystems/compatibility-patches"
-        author = "nataphon-ktsystems"
+        source = "https://github.com/nataphonk/jb-patches"
+        author = "nataphonk"
         contact = "na"
-        website = "https://github.com/nataphon-ktsystems/compatibility-patches"
+        website = "https://github.com/nataphonk/jb-patches"
         license = "GPLv3"
     }
 }
