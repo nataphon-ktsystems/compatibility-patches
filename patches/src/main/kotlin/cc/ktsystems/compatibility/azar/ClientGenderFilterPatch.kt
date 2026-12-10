@@ -61,13 +61,14 @@ val experimentalClientGenderFilterPatch = patch(
             invoke-static/range {p0 .. p0}, Lcc/ktsystems/compatibility/azar/ClientFilterSettings;->initialize(Landroid/content/Context;)V
         """)
         val settingsCreate = AccountSettingsCreateFingerprint.method
-        settingsCreate.implementation!!.instructions.mapIndexedNotNull { index, instruction ->
-            index.takeIf { instruction.opcode == Opcode.RETURN_VOID }
-        }.reversed().forEach { index ->
-            settingsCreate.addInstructions(index, """
-                invoke-static/range {p0 .. p0}, Lcc/ktsystems/compatibility/azar/ClientFilterSettings;->install(Landroid/app/Activity;)V
-            """)
-        }
+        // The original method reuses its p0 register later. Hook immediately after super,
+        // before that alias is overwritten; install() posts UI work until content is ready.
+        val lifecycleCall = settingsCreate.implementation!!.instructions.first()
+        check(lifecycleCall.opcode == Opcode.INVOKE_SUPER)
+        check(((lifecycleCall as ReferenceInstruction).reference as MethodReference).name == "onCreate")
+        settingsCreate.addInstructions(1, """
+            invoke-static/range {p0 .. p0}, Lcc/ktsystems/compatibility/azar/ClientFilterSettings;->install(Landroid/app/Activity;)V
+        """)
         val entry = ReceivedProfileFingerprint.method
         val stateSetter = MatchStateSetterFingerprint.method
         val stateType = stateSetter.parameterTypes.single()

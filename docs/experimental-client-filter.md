@@ -15,9 +15,9 @@ Validation so far:
 - Exported bytecode contains the ordinary-match guard and existing stop/skip enum transitions before local WebRTC startup.
 - Signed APK passes apksigner verification.
 - Temporary on-device mount is verified by the APK hash inside Azar's own process.
-- Live filtering, absence of an unwanted video connection, replacement latency, and server throttling are unverified until the user completes a controlled session.
+- The user confirmed the uncapped sequential filter works. A focused capture recorded 22 male rejections before female acceptance, spanning 33.193 seconds from the first logged candidate; median replacement gap was 1.199 seconds. This does not isolate server/network time or establish a server rate limit.
 
-The temporary test mount leaves the display-only boot module untouched. Reboot restores the display-only patch. A runtime restore script also lifts only the experimental mount layer. No app data is cleared.
+The tested installation now uses the existing version-guarded Morphe module for the combined display fix, local filter, and settings. The preceding display-only APK and module metadata were backed up before replacement, with a guarded rollback. The installed process sees the expected APK. Boot persistence is configured, but an actual reboot is not yet tested. No app data is cleared.
 
 Run policy tests locally:
 
@@ -35,4 +35,13 @@ Account settings includes a **Client filter settings** button. It opens an in-ap
 
 Preferences load and save through a background executor. The matching hook reads the cached mode. Feedback text contains no match/profile identifiers. The settings panel reuses the existing account-settings activity and requires neither a newly registered component nor overlay permission.
 
-Feedback unit tests cover summary cadence, off/verbose mode changes, duplicate suppression, search-count reset after acceptance, and human-readable stop messages. On-device UI selection, preview, and restart persistence must be verified before claiming this screen validated.
+Feedback unit tests cover summary cadence, off/verbose mode changes, duplicate suppression, search-count reset after acceptance, and human-readable stop messages. On-device checks passed for selection/save, mode persistence after force-stop/restart, preview toast, close/reopen through the account-settings entry, and dark-theme contrast. Feedback was restored to Off after testing. Light-theme rendering, rotation while the panel is open, and toast behavior during a new live match remain unverified.
+
+
+The lifecycle hook has an APK regression check:
+
+```sh
+python3 tools/verify_settings_hooks.py patched.apk
+```
+
+The account-settings method reuses its Activity parameter register late in `onCreate`. The hook must run immediately after its initial superclass call, not at the return instruction. A real ART verification failure caught this during development; the corrected build opens successfully on-device.
