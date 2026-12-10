@@ -1,4 +1,4 @@
-# Nataphon Compatibility Patches
+# JB Patches
 
 Targeted Android app compatibility fixes, distributed as a third-party bundle for Morphe Manager and Morphe Desktop. This project is independent of Morphe and the patched applications.
 
@@ -10,13 +10,13 @@ Experimental. The Azar patch passes unique-fingerprint validation against Azar 7
 
 Add this source in Morphe Manager:
 
-https://github.com/nataphon-ktsystems/compatibility-patches
+https://github.com/nataphonk/jb-patches
 
-[Add to Morphe Manager](https://morphe.software/add-source?github=nataphon-ktsystems/compatibility-patches)
+[Add to Morphe Manager](https://morphe.software/add-source?github=nataphonk/jb-patches)
 
 Use the matching Azar 7.16.0 arm64-v8a APK/XAPK and select **Fix built-in display mirroring detection**. Root mount installs must allow module mounts for Azar in KernelSU's per-app profile; root permission itself is unnecessary. Enabling module unmounting for the app makes it run the stock APK instead.
 
-[Stable releases](https://github.com/nataphon-ktsystems/compatibility-patches/releases/latest) are available now. Enable pre-release updates for this source only if you want development releases.
+[Stable releases](https://github.com/nataphonk/jb-patches/releases/latest) are available now. Enable pre-release updates for this source only if you want development releases.
 
 ## Azar: built-in display compatibility
 

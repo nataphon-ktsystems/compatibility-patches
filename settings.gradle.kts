@@ -1,4 +1,4 @@
-rootProject.name = "nataphon-compatibility-patches"
+rootProject.name = "jb-patches"
 
 pluginManagement {
     repositories {
